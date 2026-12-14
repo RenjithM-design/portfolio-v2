@@ -69,7 +69,7 @@ export const experience = [
   {
     company: "VictorFlow, Coimbatore",
     period: "Jan 2026 – Present",
-    role: "UI/UX & Graphic Designer",
+    role: "Senior UI/UX Designer",
     summary:
       "Owned design of 20+ Webflow and Framer templates and 5+ client websites, reviewed work from 3+ designers and ran design QA on every build.",
   },

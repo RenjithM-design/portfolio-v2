@@ -72,7 +72,7 @@ export function Contact() {
                     </a>
                   );
                 })}
-                <FlameButton href={profile.resume} label={contact.resumeLabel} external small icon={<DownloadIcon />} />
+                <FlameButton href={profile.resume} label={contact.resumeLabel} external small fill download icon={<DownloadIcon />} />
               </div>
             </div>
           </div>

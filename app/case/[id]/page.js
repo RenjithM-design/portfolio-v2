@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
 import Effects from "../../components/Effects";
 import Statement from "../../components/Statement";
+import CaseHero from "../../components/CaseHero";
 import FlameButton from "../../components/FlameButton";
 import { R, CaseCard, Contact } from "../../components/Blocks";
 import { ArrowUpRight } from "../../components/Icons";
@@ -62,9 +63,9 @@ export default async function CasePage({ params }) {
     <>
       <Nav onHome={false} />
       <main className="frame" id="top">
-        <div className="chero">
-          <img src={c.hero} alt={`${p.name} template home page`} />
-        </div>
+        <CaseHero src={c.hero} alt={`${p.name} template home page`} />
+
+        <div className="cbody">
 
         <section className="ctitle">
           <h1 className="h" {...R}>
@@ -148,6 +149,7 @@ export default async function CasePage({ params }) {
         </section>
 
         <Contact />
+        </div>
       </main>
       <Effects />
     </>

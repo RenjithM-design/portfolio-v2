@@ -8,7 +8,8 @@ export const site = {
 
 export const profile = {
   name: "Renjith M",
-  role: "Senior UI/UX Designer",
+  role: "Senior UI/UX Designer", // hero card
+  navRole: "UI/UX & Graphic Designer", // header nav
   avatar: "/img/renjith-avatar-2.webp",
   location: "Based in Palakkad, Kerala",
   reach: "Working worldwide",
@@ -127,7 +128,6 @@ export const tools = [
   { name: "Photoshop", logo: "/img/logos/photoshop.png" },
   { name: "Illustrator", logo: "/img/logos/illustrator.png" },
   { name: "Adobe XD", logo: "/img/logos/xd.svg" },
-  { name: "Webflow", logo: "/img/logos/webflow.svg" },
   { name: "Framer", logo: "/img/logos/framer.png" },
   { name: "ChatGPT", logo: "/img/logos/chatgpt.png" },
   { name: "Claude", logo: "/img/logos/claude.png" },

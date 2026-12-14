@@ -43,7 +43,7 @@ export default function Nav({ onHome = true }) {
           <img src={profile.avatar} alt="" width="72" height="72" />
           <span>
             <b>{profile.name}</b>
-            <small>{profile.role}</small>
+            <small>{profile.navRole}</small>
           </span>
         </a>
         <nav

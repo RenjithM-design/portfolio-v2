@@ -129,8 +129,12 @@ h1,h2,h3,h4,p{margin:0}
 .case{--ce:cubic-bezier(.44,0,.56,1)}
 .case::before{content:"";position:absolute;inset:0;background:#ec4b07 url(/img/liquid.webp) 0% 50%/170% auto;animation:liq 5s ease-in-out infinite alternate;z-index:-1}
 .case .ci{display:flex;flex-direction:column;flex:1}
-.case .im{aspect-ratio:360/263;overflow:hidden;background:#15161b;clip-path:inset(0);transition:clip-path .4s var(--ce)}
+.case .im{aspect-ratio:360/263;overflow:hidden;background:var(--bg);clip-path:inset(0);transition:clip-path .4s var(--ce)}
 .case:hover .im,.case:focus-visible .im{clip-path:inset(4px 4px 0 4px)}
+/* the flame layer only shows while the border is open; at rest it is hidden (after the .4s close),
+   so nothing bleeds through the cards' sub-pixel edges */
+.case::before,.case .ccv{opacity:0;transition:opacity 0s linear .45s}
+.case:hover::before,.case:focus-visible::before,.case:hover .ccv,.case:focus-visible .ccv{opacity:1;transition:none}
 .case.be .im{aspect-ratio:808/632}
 .case img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ce)}
 .case:hover img,.case:focus-visible img{transform:scale(1.17)}

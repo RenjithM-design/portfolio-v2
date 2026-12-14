@@ -138,7 +138,7 @@ function startFlame(root) {
     return r.bottom > 0 && r.top < innerHeight && r.width > 0;
   }
   function paint(c, time, seed) {
-    var s = c.classList.contains("flamecv") ? 0.5 : 0.6;
+    var s = c.classList.contains("flamecv") ? 0.5 : c.classList.contains("acv") ? 1 : 0.6;
     var w = Math.max(2, Math.round(c.clientWidth * s)),
       h = Math.max(2, Math.round(c.clientHeight * s));
     if (c.width !== w || c.height !== h) {
@@ -175,6 +175,10 @@ function startFlame(root) {
     });
     root.querySelectorAll(".bcv").forEach(function (c, j) {
       if (onScreen(c)) paint(c, time, 400 + j * 170);
+    });
+    // flame-filled icons (20x20), like the reference button arrows
+    root.querySelectorAll(".acv").forEach(function (c, j) {
+      if (onScreen(c)) paint(c, time, 90 + j * 60);
     });
     raf = requestAnimationFrame(frame);
   }

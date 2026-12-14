@@ -51,6 +51,9 @@ h1,h2,h3,h4,p{margin:0}
 .btn.fill:hover b,.btn.fill:focus-visible b{color:var(--bg)}
 .btn.fill:hover i,.btn.fill:focus-visible i{right:3px;top:2px;bottom:2px;width:48px}
 .btn.fill i span+span{display:none}
+/* flame-filled icon: a 20x20 shader canvas masked to the icon (image fallback without WebGL) */
+.btn i span.fl{background:#ec4b07 url(/img/liquid.webp) 0% 50%/400% auto;-webkit-mask:var(--m) center/18px 18px no-repeat;mask:var(--m) center/18px 18px no-repeat}
+.acv{display:none;width:100%;height:100%}.gl .acv{display:block}
 .btn.fill:hover i span,.btn.fill:focus-visible i span{transform:none}
 
 /* appear */
@@ -170,10 +173,12 @@ h1,h2,h3,h4,p{margin:0}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:48px clamp(20px,4.7vw,60px) 50px;font:300 12px/1.3 var(--font-inter),Inter,sans-serif;letter-spacing:-.02em;color:var(--mute)}
 @media(max-width:560px){.cbot .tt{margin-left:0}}
 .fsoc{margin-left:auto;display:flex;flex-direction:column;gap:12px}.fsoc p{font:400 14px var(--font-inter),Inter,sans-serif;color:var(--mute)}
-.fsr{display:flex;align-items:center;gap:10px}.cbot .btn.sm{display:inline-flex;color:#fff;width:200px;height:54px;gap:12px}.btn.sm i svg{width:16px;height:16px}.cbot .fsq{width:40px;height:40px;border:1px solid #25272a;border-radius:8px;background:#0d0f12;display:grid;place-items:center;color:#868789;transition:color .25s,border-color .25s,background .25s}.cbot .fsq:hover{border-color:#86878a;background:var(--bg);color:#fff}.fsq svg{width:16px;height:16px}
+.fsr{display:flex;align-items:center;gap:10px}.cbot .btn.sm{display:inline-flex;color:#fff;width:200px;height:54px;gap:12px}
+/* reference "Orange Default" button is width:100% of its container: here it fills the rest of the social row */
+.fsoc{width:min(100%,360px)}.cbot .btn.fill{flex:1;width:auto;min-width:0}.btn.sm i svg{width:16px;height:16px}.cbot .fsq{width:40px;height:40px;border:1px solid #25272a;border-radius:8px;background:#0d0f12;display:grid;place-items:center;color:#868789;transition:color .25s,border-color .25s,background .25s}.cbot .fsq:hover{border-color:#86878a;background:var(--bg);color:#fff}.fsq svg{width:16px;height:16px}
 .cbot .fres{height:40px;display:inline-flex;align-items:center;gap:10px;padding:0 18px;border-radius:8px;background:#fff;color:#0b0d10;font:600 14px var(--font-inter),Inter,sans-serif;transition:background .25s}.cbot .fres:hover{background:#e9e9ea;color:#0b0d10}.fres svg{width:14px;height:14px}
 .ltop{color:var(--mute);text-decoration:none;font:600 12px/1.3 var(--font-inter),Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:color .25s}.ltop:hover{color:var(--or)}
-@media(max-width:560px){.fsoc{margin-left:0}}
+@media(max-width:560px){.fsoc{margin-left:0;width:100%}}
 
 /* ---------- Case study page (/case/[id]) ---------- */
 .chero{padding-top:60px;perspective:1200px;position:relative;z-index:0;will-change:transform}

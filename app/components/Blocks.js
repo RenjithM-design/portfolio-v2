@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import FlameButton from "./FlameButton";
-import { ArrowUpRight, DownloadIcon, socialIcons } from "./Icons";
+import { ArrowUpRight, socialIcons } from "./Icons";
 import { profile, socials, contact } from "../data";
 
 export const R = { "data-r": "" }; // scroll-reveal marker
@@ -42,6 +42,10 @@ export function CaseCard({ p }) {
 }
 
 // Flame-framed "Available for freelance" footer + legal row
+// download icon shape, filled by the flame shader in the footer Resume button
+const DOWNLOAD_MASK =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+
 export function Contact() {
   return (
     <>
@@ -72,7 +76,7 @@ export function Contact() {
                     </a>
                   );
                 })}
-                <FlameButton href={profile.resume} label={contact.resumeLabel} external small fill download icon={<DownloadIcon />} />
+                <FlameButton href={profile.resume} label={contact.resumeLabel} external small fill download iconMask={DOWNLOAD_MASK} />
               </div>
             </div>
           </div>

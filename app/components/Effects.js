@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { makeCtaFlame } from "./ctaFlame";
 
 /* Page-wide behaviour from the design: scroll reveal, "View" cursor on case cards,
    the WebGL liquid flame (buttons, case hover, footer frame) and inertia wheel scrolling. */
@@ -128,6 +129,13 @@ function startFlame(root) {
   var uT = gl.getUniformLocation(prog, "t"),
     uR = gl.getUniformLocation(prog, "r"),
     uO = gl.getUniformLocation(prog, "o");
+  // the footer Resume button gets the reference CTA button's own shader
+  var cta = null;
+  try {
+    cta = makeCtaFlame();
+  } catch (e) {
+    cta = null;
+  }
   root.classList.add("gl");
   var reduce = reduced();
   var t0 = performance.now(),
@@ -176,7 +184,9 @@ function startFlame(root) {
       }
     });
     root.querySelectorAll(".bcv").forEach(function (c, j) {
-      if (onScreen(c)) paint(c, time, 400 + j * 170);
+      if (!onScreen(c)) return;
+      if (cta && c.parentNode.classList.contains("fill")) cta(c, reduce ? 4 : (now - t0) / 1000);
+      else paint(c, time, 400 + j * 170);
     });
     // flame-filled icons (20x20), like the reference button arrows
     root.querySelectorAll(".acv").forEach(function (c, j) {

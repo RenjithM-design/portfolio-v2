@@ -118,7 +118,6 @@ export const projects = [
 export const skillsSection = {
   title: "What I do",
   text: "Strong in Figma design systems, responsive web and visual design, from user flows and wireframes to prototypes and design QA.",
-  cta: { label: "Get in touch", href: "#contact" },
 };
 
 export const skills = [

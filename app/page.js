@@ -80,7 +80,7 @@ function SplitLeft({ title, text, cta }) {
       </h2>
       <div className="tx" {...R}>
         <p className="sub">{text}</p>
-        <FlameButton href={cta.href} label={cta.label} external={cta.external} />
+        {cta && <FlameButton href={cta.href} label={cta.label} external={cta.external} />}
       </div>
     </div>
   );

@@ -116,21 +116,25 @@ h1,h2,h3,h4,p{margin:0}
 
 .cases,.bes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:60px}
 .case{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;background:var(--bg);isolation:isolate}
-.case::before{content:"";position:absolute;inset:0;background:#ec4b07 url(/img/liquid.webp) 0% 50%/170% auto;animation:liq 5s ease-in-out infinite alternate;opacity:0;transition:opacity .35s;z-index:-1}
-.case::after{content:"";position:absolute;inset:0;background:var(--bg);z-index:-1;transition:inset .35s cubic-bezier(.2,.7,.2,1)}
-.case:hover::before,.case:focus-visible::before{opacity:1}.case:hover::after,.case:focus-visible::after{inset:4px}
-.case .ci{display:flex;flex-direction:column;flex:1;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.case:hover .ci,.case:focus-visible .ci{transform:scale(.978)}
-.case .im{aspect-ratio:360/263;overflow:hidden;background:#15161b}
+/* Case card hover, copied from the reference (its Framer code: hover = padding 4px, image 120%, 0.4s tween ease [.44,0,.56,1]):
+   the flame sits under the whole card; on hover the image and the dark name bar pull in 4px on every side,
+   uncovering a 4px flame border, and the photo zooms. Text keeps its size. Done with clip + margins so the
+   card's height never changes. */
+.case{--ce:cubic-bezier(.44,0,.56,1)}
+.case::before{content:"";position:absolute;inset:0;background:#ec4b07 url(/img/liquid.webp) 0% 50%/170% auto;animation:liq 5s ease-in-out infinite alternate;z-index:-1}
+.case .ci{display:flex;flex-direction:column;flex:1}
+.case .im{aspect-ratio:360/263;overflow:hidden;background:#15161b;clip-path:inset(0);transition:clip-path .4s var(--ce)}
+.case:hover .im,.case:focus-visible .im{clip-path:inset(4px 4px 0 4px)}
 .case.be .im{aspect-ratio:808/632}
-.case img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.case:hover img{transform:scale(1.08)}
-.case .inf{padding:10px 20px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
-.case .meta{display:flex;justify-content:space-between;gap:10px;font:500 9px/1.2 var(--font-inter),Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgb(255 255 255/.5);white-space:nowrap;transition:color .35s}.case:hover .meta,.case:focus-visible .meta{color:rgb(255 255 255/.85)}
+.case img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ce)}
+.case:hover img,.case:focus-visible img{transform:scale(1.17)}
+.case .inf{padding:10px 20px 14px;display:flex;flex-direction:column;gap:10px;flex:1;position:relative;background:var(--bg);margin:0;transition:margin .4s var(--ce)}
+.case:hover .inf,.case:focus-visible .inf{margin:-4px 4px 4px}
+.case .meta{display:flex;justify-content:space-between;gap:10px;font:500 9px/1.2 var(--font-inter),Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgb(255 255 255/.5);white-space:nowrap}
 .case .meta span:first-child{overflow:hidden;text-overflow:ellipsis}
 .case .ln{height:1px;background:rgb(255 255 255/.12)}
 .case h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 clamp(18px,1.8vw,22px)/1.15 var(--font-inter),Inter,sans-serif;letter-spacing:-.01em}
-.case h3 svg{flex:none;width:9px;height:9px;stroke:rgb(255 255 255/.8);transition:transform .3s,stroke .3s}
-.case:hover h3 svg{transform:translate(2px,-2px);stroke:var(--or)}
+.case h3 svg{flex:none;width:9px;height:9px;stroke:rgb(255 255 255/.8)}
 .case.more .im{display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 100%,rgb(236 75 7/.4),rgb(236 75 7/0) 60%),#101216}
 .case.more .im b{font:700 clamp(20px,2vw,26px)/1.1 var(--font-inter),Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(270deg,#898b93 25%,#e4edf5 74%,#6e737a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cur{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgb(225 226 230/.82);backdrop-filter:blur(6px);color:#111;display:grid;place-items:center;font:500 16px var(--font-inter),Inter,sans-serif;pointer-events:none;z-index:50;transform:scale(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
@@ -161,7 +165,7 @@ h1,h2,h3,h4,p{margin:0}
 .flamecv,.ccv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:none;pointer-events:none}
 .gl .flamecv,.gl .ccv{display:block}.gl .ofoot::before,.gl .ofoot::after,.gl .case::before{display:none}
 .bcv{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:-2;display:none;pointer-events:none}.gl .bcv{display:block}.gl .btn::before{display:none}
-.ccv{opacity:0;transition:opacity .35s}.case:hover .ccv,.case:focus-visible .ccv{opacity:1}
+
 .ofoot .in{background:var(--bg);padding:40px clamp(20px,4.7vw,60px) 40px;position:relative;overflow:hidden}
 .ofoot .blur{right:60px;top:0;width:300px;height:100%;border-radius:0}
 .ofoot h2{font-size:clamp(40px,5vw,64px);position:relative;z-index:1}

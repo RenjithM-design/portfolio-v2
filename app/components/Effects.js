@@ -168,7 +168,9 @@ function startFlame(root) {
     });
     root.querySelectorAll(".case").forEach(function (k) {
       i++;
-      if (k.matches(":hover") || k.matches(":focus-visible")) {
+      // keep painting for 0.5s after the pointer leaves, while the border closes (0.4s)
+      if (k.matches(":hover") || k.matches(":focus-visible")) k._hv = now;
+      if (k._hv && now - k._hv < 500 && onScreen(k)) {
         var c = k.querySelector(".ccv");
         if (c) paint(c, time, i * 230);
       }

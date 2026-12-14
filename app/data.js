@@ -13,7 +13,7 @@ export const profile = {
   location: "Based in Palakkad, Kerala",
   reach: "Working worldwide",
   intro:
-    "UI/UX & Graphic Designer with 7+ years of experience. I design Webflow and Framer templates, client websites and mobile app screens, from wireframes to developer-ready handoff.",
+    "From client brief to developer-ready handoff, I design Webflow and Framer templates, client websites and mobile app screens that look polished and feel easy to use.",
   email: "renjith95m@gmail.com",
   phone: "+91 90481 59678",
   phoneHref: "tel:+919048159678",
@@ -60,7 +60,7 @@ export const ticker = [
 
 export const experienceSection = {
   title: ["Professional", "experience"],
-  text: "UI/UX & Graphic Designer with 7+ years of experience in Webflow and Framer templates, client websites, mobile app screens and brand assets. Strong in Figma design systems, responsive web design and developer-ready handoff.",
+  text: "8+ years at VictorFlow and Cyberspace Builder. I've shipped 20+ Webflow and Framer templates and 5+ client websites for brands like Grounded AI, RapidFort and Chillibreeze, and I work closely with developers so every build matches the design.",
   cta: { label: "Download CV", href: "/Renjith-M-Resume.pdf", external: true },
 };
 
@@ -117,7 +117,7 @@ export const projects = [
 
 export const skillsSection = {
   title: "What I do",
-  text: "I design user-centered websites, templates and app screens that solve real business problems, and hand them off ready to build.",
+  text: "Strong in Figma design systems, responsive web and visual design, from user flows and wireframes to prototypes and design QA.",
   cta: { label: "Get in touch", href: "#contact" },
 };
 
@@ -140,7 +140,7 @@ export const tools = [
 ];
 
 export const contact = {
-  title: ["Available for freelance", "and full-time work"],
+  title: ["Available for freelance", "and full\u2011time work"],
   resumeLabel: "Resume",
   backToTop: "Back to top",
 };

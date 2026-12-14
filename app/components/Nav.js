@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { nav, profile } from "../data";
 import { ArrowUpRight, MenuIcon } from "./Icons";
 
-export default function Nav() {
+// `onHome` false (case pages): section links point back to the home page
+export default function Nav({ onHome = true }) {
+  const base = onHome ? "" : "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -37,7 +39,7 @@ export default function Nav() {
   return (
     <header className={`nav${scrolled ? " sc" : ""}${hidden ? " hide" : ""}`} id="nav">
       <div className="in">
-        <a className="brand" href="#top">
+        <a className="brand" href={onHome ? "#top" : "/"}>
           <img src={profile.avatar} alt="" width="72" height="72" />
           <span>
             <b>{profile.name}</b>
@@ -53,7 +55,7 @@ export default function Nav() {
           }}
         >
           {nav.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={base + l.href}>
               <span data-t={l.hoverLabel}>{l.label}</span>
             </a>
           ))}

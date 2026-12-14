@@ -60,7 +60,7 @@ export const ticker = [
 
 export const experienceSection = {
   title: ["Professional", "experience"],
-  text: "8+ years at VictorFlow and Cyberspace Builder. I've shipped 20+ Webflow and Framer templates and 5+ client websites for brands like Grounded AI, RapidFort and Chillibreeze, and I work closely with developers so every build matches the design.",
+  text: "7+ years at VictorFlow and Cyberspace Builder. I've shipped 20+ Webflow and Framer templates and 5+ client websites for brands like Grounded AI, RapidFort and Chillibreeze, and I work closely with developers so every build matches the design.",
   cta: { label: "Download CV", href: "/Renjith-M-Resume.pdf", external: true },
 };
 

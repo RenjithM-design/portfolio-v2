@@ -110,9 +110,12 @@ function Experience() {
 function Cases() {
   return (
     <section className="sec rule" id="work">
-      <h2 className="h" {...R}>
-        {casesSection.title}
-      </h2>
+      <div className="head2">
+        <h2 className="h" {...R}>
+          {casesSection.title}
+        </h2>
+        <FlameButton href={casesSection.cta.href} label={casesSection.cta.label} reveal />
+      </div>
       <div className="cases" id="cases" {...R}>
         {projects
           .filter((p) => p.featured)

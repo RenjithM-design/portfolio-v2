@@ -96,7 +96,13 @@ export const experience = [
   },
 ];
 
-export const casesSection = { title: "Cases" };
+export const casesSection = { title: "Cases", cta: { label: "All cases", href: "/case" } };
+
+// Case listing page (/case). Text from the v1 projects page.
+export const casesPage = {
+  title: ["Case", "studies"],
+  text: "Webflow website templates I designed for crypto, agency, healthcare, beauty, electrical, manufacturing and roofing businesses.",
+};
 
 // Projects with `featured: true` appear in the Cases grid.
 export const projects = [

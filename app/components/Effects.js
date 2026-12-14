@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 /* Page-wide behaviour from the design: scroll reveal, "View" cursor on case cards,
    the WebGL liquid flame (buttons, case hover, footer frame) and inertia wheel scrolling. */
@@ -184,73 +186,25 @@ function startFlame(root) {
   };
 }
 
-/* smooth inertia wheel scroll */
+/* smooth scroll with Lenis (wheel + in-page links); touch keeps the phone's own scrolling */
 function startSmooth() {
   if (reduced()) return null;
-  var se = document.scrollingElement || document.documentElement;
-  se.style.scrollBehavior = "auto";
-  var target = window.scrollY,
-    cur = window.scrollY,
-    run = false,
-    last = 0;
-  function max() {
-    return Math.max(0, se.scrollHeight - window.innerHeight);
-  }
-  function tick(now) {
-    if (!run) return;
-    var dt = last ? Math.min(64, now - last) : 16.7;
-    last = now;
-    var k = 1 - Math.pow(1 - 0.1, dt / 16.7);
-    cur += (target - cur) * k;
-    if (Math.abs(target - cur) < 0.5) {
-      cur = target;
-      run = false;
-    }
-    window.scrollTo(0, cur);
-    if (run) requestAnimationFrame(tick);
-    else last = 0;
-  }
-  function go() {
-    if (!run) {
-      run = true;
-      last = 0;
-      requestAnimationFrame(tick);
-    }
-  }
-  function onWheel(e) {
-    if (e.ctrlKey || max() <= 10 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const lenis = new Lenis({ autoRaf: true, lerp: 0.1, stopInertiaOnNavigate: true });
+  const onClick = (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank") return;
+    const url = new URL(a.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+    const id = decodeURIComponent(url.hash.slice(1));
+    const el = id === "top" ? null : document.getElementById(id);
+    if (id !== "top" && !el) return;
     e.preventDefault();
-    var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
-    if (!run) {
-      target = cur = window.scrollY;
-    }
-    target = Math.max(0, Math.min(max(), target + d));
-    go();
-  }
-  function onScroll() {
-    if (!run) {
-      target = cur = window.scrollY;
-    }
-  }
-  function onClick(e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
-    var id = a.getAttribute("href").slice(1),
-      el = id ? document.getElementById(id) : null;
-    if (id && !el) return;
-    e.preventDefault();
-    cur = window.scrollY;
-    target = Math.max(0, Math.min(max(), el ? el.getBoundingClientRect().top + window.scrollY : 0));
-    go();
-  }
-  window.addEventListener("wheel", onWheel, { passive: false });
-  window.addEventListener("scroll", onScroll, { passive: true });
+    lenis.scrollTo(el || 0);
+  };
   document.addEventListener("click", onClick);
-  return function stop() {
-    run = false;
-    se.style.scrollBehavior = "";
-    window.removeEventListener("wheel", onWheel);
-    window.removeEventListener("scroll", onScroll);
+  return () => {
     document.removeEventListener("click", onClick);
+    lenis.destroy();
   };
 }

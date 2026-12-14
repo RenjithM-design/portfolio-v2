@@ -134,9 +134,12 @@ export default async function CasePage({ params }) {
         <Split title="Results" text={c.conclusion} items={c.results.map((r) => <p key={r}>{r}</p>)} />
 
         <section className="sec rule" id="work">
-          <h2 className="h" {...R}>
-            More cases
-          </h2>
+          <div className="head2">
+            <h2 className="h" {...R}>
+              More cases
+            </h2>
+            <FlameButton href="/case" label="All cases" reveal />
+          </div>
           <div className="cases two" {...R}>
             {more.map((m) => (
               <CaseCard key={m.id} p={m} />

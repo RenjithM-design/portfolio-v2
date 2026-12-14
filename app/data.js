@@ -3,18 +3,17 @@
 export const site = {
   title: "Renjith M Portfolio v2",
   description:
-    "A dark, single-page portfolio for Renjith M, Senior UI/UX Designer: Webflow and Framer templates, client websites and mobile app screens.",
+    "A dark, single-page portfolio for Renjith M, UI/UX & Graphic Designer: Webflow and Framer templates, client websites and mobile app screens.",
 };
 
 export const profile = {
   name: "Renjith M",
-  role: "Senior UI/UX Designer", // hero card
-  navRole: "UI/UX & Graphic Designer", // header nav
+  role: "UI/UX & Graphic Designer",
   avatar: "/img/renjith-avatar-2.webp",
   location: "Based in Palakkad, Kerala",
   reach: "Working worldwide",
   intro:
-    "Senior UI/UX designer with 7+ years of experience. I design Webflow and Framer templates, client websites and mobile app screens, from wireframes to developer-ready handoff.",
+    "UI/UX & Graphic Designer with 7+ years of experience. I design Webflow and Framer templates, client websites and mobile app screens, from wireframes to developer-ready handoff.",
   email: "renjith95m@gmail.com",
   phone: "+91 90481 59678",
   phoneHref: "tel:+919048159678",
@@ -61,7 +60,7 @@ export const ticker = [
 
 export const experienceSection = {
   title: ["Professional", "experience"],
-  text: "Senior UI/UX Designer with 7+ years of experience in Webflow and Framer templates, client websites, mobile app screens and brand assets. Strong in Figma design systems, responsive web design and developer-ready handoff.",
+  text: "UI/UX & Graphic Designer with 7+ years of experience in Webflow and Framer templates, client websites, mobile app screens and brand assets. Strong in Figma design systems, responsive web design and developer-ready handoff.",
   cta: { label: "Download CV", href: "/Renjith-M-Resume.pdf", external: true },
 };
 
@@ -70,7 +69,7 @@ export const experience = [
   {
     company: "VictorFlow, Coimbatore",
     period: "Jan 2026 – Present",
-    role: "Senior UI/UX Designer",
+    role: "UI/UX & Graphic Designer",
     summary:
       "Owned design of 20+ Webflow and Framer templates and 5+ client websites, reviewed work from 3+ designers and ran design QA on every build.",
   },

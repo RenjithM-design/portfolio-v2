@@ -46,7 +46,13 @@ h1,h2,h3,h4,p{margin:0}
 .btn i svg{width:18px;height:18px;stroke:var(--or)}
 /* contact-form ("Send") style, copied from the reference video: the dark inside fades out in ~0.2s so the
    flame fills the pill, the label turns dark, and the arrow circle stays dark, same size, icon fixed */
-.btn.fill::after,.btn.fill b,.btn.fill i{transition:opacity .2s ease,color .2s ease}
+/* reference CTA "Send" button (its Framer code): hover = inside background to transparent + label to #0b0d10,
+   both on Framer's default spring {duration:.4, bounce:.2}, here solved to a CSS linear() curve (settles in ~.38s) */
+.btn.fill{--spr:linear(0,.0516,.1704,.3161,.4635,.5978,.7121,.8042,.875,.927,.9635,.9876,1.0025,1.0108,1.0144,1.0151,1.0141,1.0122,1.01,1.0078,1.0058,1.0041,1.0028,1.0017,1.001)}
+.btn.fill::after,.btn.fill b{transition:opacity .38s cubic-bezier(.3,.9,.4,1),color .38s cubic-bezier(.3,.9,.4,1);transition-timing-function:var(--spr)}
+/* its arrow: one 20x20 shader icon, solid lit orange (#ff8c0a top to #e06000 bottom edge), never moves */
+.btn.fill i span.fl{width:20px;height:20px;margin:-10px 0 0 -10px;background:linear-gradient(180deg,#ffa23a 0%,#ff8c0a 38%,#f07808 62%,#e06000 82%,#a84400 100%);-webkit-mask-size:20px 20px;mask-size:20px 20px}
+.btn.fill .acv{display:none}
 .btn.fill:hover::after,.btn.fill:focus-visible::after{inset:2px;opacity:0;background:var(--bg)}
 .btn.fill:hover b,.btn.fill:focus-visible b{color:var(--bg)}
 .btn.fill:hover i,.btn.fill:focus-visible i{right:3px;top:2px;bottom:2px;width:48px}

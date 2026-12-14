@@ -44,7 +44,7 @@ export function CaseCard({ p }) {
 // Flame-framed "Available for freelance" footer + legal row
 // download icon shape, filled by the flame shader in the footer Resume button
 const DOWNLOAD_MASK =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 21h16"/></svg>';
 
 export function Contact() {
   return (

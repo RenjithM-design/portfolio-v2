@@ -36,20 +36,22 @@ h1,h2,h3,h4,p{margin:0}
    the round arrow area tightens, and the arrow is swapped for a second one sliding in from the left */
 .btn::after{transition:inset .45s cubic-bezier(.2,.7,.2,1),background .45s ease,opacity .45s ease}
 .btn:hover::after,.btn:focus-visible::after{inset:3px 4px;background:#000}
-.btn i{position:absolute;right:2px;top:2px;bottom:2px;width:48px;border-radius:100px;background:var(--bg);overflow:hidden;transition:right .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),bottom .45s cubic-bezier(.2,.7,.2,1),background .45s ease}
-.btn:hover i,.btn:focus-visible i{right:5px;top:4px;bottom:4px;background:#000}
+.btn i{position:absolute;right:3px;top:2px;bottom:2px;width:48px;border-radius:100px;background:var(--bg);overflow:hidden;transition:right .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),bottom .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),background .45s ease}
+/* hover, measured on the reference at 1:1: rim 4px sides / 3px top-bottom, inside pure black, arrow circle stays dark (#0b0d10) at 46x46 */
+.btn:hover i,.btn:focus-visible i{right:6px;top:3px;bottom:5px;width:46px}
 .btn i span{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .btn i span+span{transform:translateX(-43px)}
 .btn:hover i span,.btn:focus-visible i span{transform:translateX(43px)}
 .btn:hover i span+span,.btn:focus-visible i span+span{transform:none}
 .btn i svg{width:18px;height:18px;stroke:var(--or)}
-/* contact-form ("Send") style: the whole inside fills with the flame, text turns dark, arrow circle stays dark */
-.btn.fill:hover::after,.btn.fill:focus-visible::after{inset:2px;opacity:0}
-.btn.fill b{transition:color .45s ease}.btn.fill:hover b,.btn.fill:focus-visible b{color:var(--bg)}
-.btn.fill:hover i,.btn.fill:focus-visible i{right:2px;top:2px;bottom:2px;background:var(--bg)}
-.btn.fill.dl i span+span{transform:translateY(-30px)}
-.btn.fill.dl:hover i span,.btn.fill.dl:focus-visible i span{transform:translateY(30px)}
-.btn.fill.dl:hover i span+span,.btn.fill.dl:focus-visible i span+span{transform:none}
+/* contact-form ("Send") style, copied from the reference video: the dark inside fades out in ~0.2s so the
+   flame fills the pill, the label turns dark, and the arrow circle stays dark, same size, icon fixed */
+.btn.fill::after,.btn.fill b,.btn.fill i{transition:opacity .2s ease,color .2s ease}
+.btn.fill:hover::after,.btn.fill:focus-visible::after{inset:2px;opacity:0;background:var(--bg)}
+.btn.fill:hover b,.btn.fill:focus-visible b{color:var(--bg)}
+.btn.fill:hover i,.btn.fill:focus-visible i{right:3px;top:2px;bottom:2px;width:48px}
+.btn.fill i span+span{display:none}
+.btn.fill:hover i span,.btn.fill:focus-visible i span{transform:none}
 
 /* appear */
 .js [data-r]{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}

@@ -213,7 +213,13 @@ export const caseStudies = {
       "/img/bitflow-ap1b.webp",
       "/img/bitflow-ap2b.webp"
     ],
-    "approach": "A dark, deep-blue hero with a soft spotlight and glowing glass 3D objects sets a premium, secure mood. Feature, pricing and news sections switch to light sky-blue cards with generous spacing, while a black security band breaks the rhythm. Rounded corners, clean sans-serif type and bright blue buttons keep everything friendly and consistent.",
+    "approach": "A dark, deep-blue hero with a soft spotlight and glowing glass 3D objects sets a premium, secure mood. Feature, pricing and news sections switch to light sky-blue cards with generous spacing, while a black security band breaks the rhythm. Rounded corners, clean sans-serif type and bright blue buttons keep everything friendly and consistent. The goal was a site that feels as safe as a bank but as easy to use as a modern app, so every visual choice either builds trust or makes a feature simpler to understand.",
+    "principles": [
+      { title: "Colour", text: "Deep blue and black signal security and seriousness in the hero and security band, while light sky-blue sections lift the mood for features, pricing and news. Bright blue is kept only for buttons and links, so every action is easy to spot." },
+      { title: "Typography", text: "A clean sans-serif with bold, short headlines and roomy body text keeps crypto terms readable. Wallets, trading and data protection are explained in plain words instead of jargon." },
+      { title: "Layout & rhythm", text: "The home page moves from promise to proof to pricing. Dark and light sections alternate to separate each part of the story, and generous spacing stops data-heavy sections from feeling crowded." },
+      { title: "Components & responsive", text: "Rounded cards, glass 3D icons, buttons and section blocks are Figma components with variants and auto layout. That made every page consistent and gave the developers a clear system to rebuild in Webflow on desktop, tablet and mobile." },
+    ],
     "statement2": "BitFlow gives crypto teams a complete, responsive website they can launch quickly.",
     "wide": "/img/bitflow-ov.webp",
     "impact": "BitFlow gives crypto teams a complete, responsive website they can launch quickly. The shared components and style guide keep new pages consistent, and the clear structure makes a complex product feel simple for first-time visitors.",
@@ -289,7 +295,13 @@ export const caseStudies = {
       "/img/glowflow-ap1b.webp",
       "/img/glowflow-ap2b.webp"
     ],
-    "approach": "Soft peach and cream backgrounds with deep maroon buttons create a warm, luxurious feel. A decorative serif gives headings an elegant beauty-brand voice, while clean product photography, thin borders and rounded pill cards keep the shop light and easy to browse.",
+    "approach": "Soft peach and cream backgrounds with deep maroon buttons create a warm, luxurious feel. A decorative serif gives headings an elegant beauty-brand voice, while clean product photography, thin borders and rounded pill cards keep the shop light and easy to browse. The goal was to make browsing feel like walking into a calm, premium beauty store, where products are the hero and booking a treatment is just as easy as adding to cart.",
+    "principles": [
+      { title: "Colour", text: "Soft peach and cream backgrounds give the products a warm, flattering setting. Deep maroon is saved for buttons, prices and key links, so the next step always stands out against the light palette." },
+      { title: "Typography", text: "A decorative serif gives headings an elegant beauty-brand voice, paired with a simple sans for product names, prices and descriptions so shopping details stay clear." },
+      { title: "Layout & rhythm", text: "The home page flows from hero to categories, services and products. Large product images get plenty of white space, and thin borders separate items without adding visual noise." },
+      { title: "Components & responsive", text: "Product cards, rounded pill service cards and booking blocks are reusable components. They keep the shop and the services side consistent, and adapt cleanly from desktop grids to a single column on mobile." },
+    ],
     "statement2": "GlowFlow gives beauty brands a ready online store with booking built in, so they can sell products and fill appointments from one site.",
     "wide": "/img/glowflow-ov.webp",
     "impact": "GlowFlow gives beauty brands a ready online store with booking built in, so they can sell products and fill appointments from one site.",
@@ -365,7 +377,13 @@ export const caseStudies = {
       "/img/healiflow-ap1b.webp",
       "/img/healiflow-ap2b.webp"
     ],
-    "approach": "A bright, friendly medical blue with white space keeps the site calm and clean. Arched photo frames and soft light-blue panels make the layout feel caring rather than clinical, and a geometric sans with strong headings keeps every message clear.",
+    "approach": "A bright, friendly medical blue with white space keeps the site calm and clean. Arched photo frames and soft light-blue panels make the layout feel caring rather than clinical, and a geometric sans with strong headings keeps every message clear. The goal was to reassure worried visitors first, then make finding a doctor and booking an appointment the easiest thing on every screen.",
+    "principles": [
+      { title: "Colour", text: "A bright, friendly medical blue on plenty of white space feels clean and trustworthy without looking cold. Soft light-blue panels group related content and give the eye places to rest." },
+      { title: "Typography", text: "A geometric sans with strong headings keeps messages short and clear. Body text stays simple and well spaced, so patients can scan specialties and services quickly." },
+      { title: "Layout & rhythm", text: "The home page goes from trust to services, doctors, reviews and booking. The booking form sits right below the hero, and booking calls to action repeat through the page so the next step is never far away." },
+      { title: "Components & responsive", text: "Arched photo frames, service cards, doctor cards and the booking form are shared components. They make the site feel caring rather than clinical, and keep booking easy to reach on tablet and mobile too." },
+    ],
     "statement2": "HealiFlow helps clinics launch a professional, patient-friendly website with booking, doctors and services ready from day one.",
     "wide": "/img/healiflow-ov.webp",
     "impact": "HealiFlow helps clinics launch a professional, patient-friendly website with booking, doctors and services ready from day one.",
@@ -441,7 +459,13 @@ export const caseStudies = {
       "/img/lumoflow-ap1b.webp",
       "/img/lumoflow-ap2b.webp"
     ],
-    "approach": "Electric violet gradients and soft portrait photography set a confident, fashion-led mood. An elegant thin serif in uppercase carries the big headlines, while a friendly sans keeps body text easy to read. Black sections with a violet corner glow hold services and pricing, and light grey cards keep stats and partners calm.",
+    "approach": "Electric violet gradients and soft portrait photography set a confident, fashion-led mood. An elegant thin serif in uppercase carries the big headlines, while a friendly sans keeps body text easy to read. Black sections with a violet corner glow hold services and pricing, and light grey cards keep stats and partners calm. The goal was to give agencies a site that feels like part of their creative work, bold enough to be remembered but still clear about services, process and price.",
+    "principles": [
+      { title: "Colour", text: "Electric violet gradients carry the brand energy in the hero, while black sections with a violet corner glow hold services and pricing. Light grey cards calm down stats and partner logos." },
+      { title: "Typography", text: "An elegant thin serif in uppercase gives the large headlines a fashion-led, editorial feel. A friendly sans handles body copy, so long service descriptions stay easy to read." },
+      { title: "Layout & rhythm", text: "The home page follows the agency story from bold promise to proof, offer and contact. Full-bleed imagery and oversized type alternate with calmer text sections to keep a strong rhythm." },
+      { title: "Components & responsive", text: "Portfolio tiles, service cards with imagery, process steps and pricing cards are reusable components. Buyers can restyle the whole site from a few colour and type settings, and the layout holds up on every screen size." },
+    ],
     "statement2": "LumoFlow gives agencies a polished, story-driven website they can launch quickly and make their own, with every key page ready from portfolio to pricing.",
     "wide": "/img/lumoflow-ov.webp",
     "impact": "LumoFlow gives agencies a polished, story-driven website they can launch quickly and make their own, with every key page ready from portfolio to pricing.",
@@ -517,7 +541,13 @@ export const caseStudies = {
       "/img/voltsflow-ap1b.webp",
       "/img/voltsflow-ap2b.webp"
     ],
-    "approach": "Real job-site photography with a dark overlay makes the hero feel professional and grounded. Bright safety-orange buttons and electric-blue accents point to every action, while white cards, simple line icons and a clean sans keep services and pricing easy to compare.",
+    "approach": "Real job-site photography with a dark overlay makes the hero feel professional and grounded. Bright safety-orange buttons and electric-blue accents point to every action, while white cards, simple line icons and a clean sans keep services and pricing easy to compare. The goal was a site that looks dependable at first glance and gets customers from a problem to a service request in as few steps as possible.",
+    "principles": [
+      { title: "Colour", text: "Real job-site photography under a dark overlay feels professional and grounded. Bright safety orange marks every call to action, and electric-blue accents highlight key details like icons and labels." },
+      { title: "Typography", text: "A clean, sturdy sans keeps service names, prices and steps direct and easy to compare. Headlines stay short so visitors understand each section in seconds." },
+      { title: "Layout & rhythm", text: "Contact and quote options appear at every key point, starting with the service form in the hero. Services, the four-step work process, projects and pricing follow in the order customers ask their questions." },
+      { title: "Components & responsive", text: "White service cards, simple line icons, the pricing table with its monthly and annual toggle, and shop cards are built as reusable components, checked with the forms and cart on desktop, tablet and mobile." },
+    ],
     "statement2": "VoltsFlow gives service businesses a complete website that captures leads, shows their work and sells products, ready to launch.",
     "wide": "/img/voltsflow-ov.webp",
     "impact": "VoltsFlow gives service businesses a complete website that captures leads, shows their work and sells products, ready to launch.",
@@ -593,7 +623,13 @@ export const caseStudies = {
       "/img/industryflow-ap1b.webp",
       "/img/industryflow-ap2b.webp"
     ],
-    "approach": "Dramatic industrial photography sets a powerful tone, and a single bold orange marks every action. Thin vertical grid lines run behind the content to give the page an engineered, structured feel, while a sturdy sans and square cards keep it practical.",
+    "approach": "Dramatic industrial photography sets a powerful tone, and a single bold orange marks every action. Thin vertical grid lines run behind the content to give the page an engineered, structured feel, while a sturdy sans and square cards keep it practical. The goal was to make a company look capable and established at a glance, then back that impression with clear facts about services, reach and projects.",
+    "principles": [
+      { title: "Colour", text: "Dramatic industrial photography sets a powerful tone, kept mostly dark and neutral. One bold orange is used for every action and highlight, so buttons and key facts are easy to find." },
+      { title: "Typography", text: "A sturdy sans with confident headings matches the industrial subject. Facts like services, office details and employee numbers are set clearly so they can be scanned quickly." },
+      { title: "Layout & rhythm", text: "Thin vertical grid lines run behind the content and give the pages an engineered, structured feel. The home page moves from capability to services, process, reach, projects and quote." },
+      { title: "Components & responsive", text: "The hero slider, square service cards, world map section and quote form are reusable components. Large photos are balanced with short facts so the layout stays strong on tablet and mobile." },
+    ],
     "statement2": "IndustryFlow gives industrial businesses a credible, complete website that presents their capabilities and generates quote requests.",
     "wide": "/img/industryflow-ov.webp",
     "impact": "IndustryFlow gives industrial businesses a credible, complete website that presents their capabilities and generates quote requests.",
@@ -669,7 +705,13 @@ export const caseStudies = {
       "/img/rooflow-ap1b.webp",
       "/img/rooflow-ap2b.webp"
     ],
-    "approach": "A dark, black base with bright roof-tile orange gives RooFlow a bold, modern edge. A 3D orange ROOF wordmark anchors the hero, a technical grotesk with double-slash labels adds character, and large project photos with thin outlines keep the work in focus.",
+    "approach": "A dark, black base with bright roof-tile orange gives RooFlow a bold, modern edge. A 3D orange ROOF wordmark anchors the hero, a technical grotesk with double-slash labels adds character, and large project photos with thin outlines keep the work in focus. The goal was to break away from the look of typical trade websites while keeping the essentials, services, projects and a free quote, simple to find.",
+    "principles": [
+      { title: "Colour", text: "A black base with bright roof-tile orange gives RooFlow a bold, modern edge. Orange is used for the wordmark, buttons and labels, so the brand and every action stand out on the dark background." },
+      { title: "Typography", text: "A technical grotesk with double-slash labels adds character and a precise, builder-like voice, while short headlines and plain body text keep the information easy to follow." },
+      { title: "Layout & rhythm", text: "The home page runs from bold promise to services, projects, process and quote. Big visuals are paired with short text, giving each section one clear message." },
+      { title: "Components & responsive", text: "The 3D ROOF wordmark, line icons, project photo cards with thin outlines and the quote form are reusable components, checked on desktop, tablet and mobile." },
+    ],
     "statement2": "RooFlow gives roofing businesses a distinctive, ready-to-launch website that looks premium and makes requesting a quote easy.",
     "wide": "/img/rooflow-ov.webp",
     "impact": "RooFlow gives roofing businesses a distinctive, ready-to-launch website that looks premium and makes requesting a quote easy.",

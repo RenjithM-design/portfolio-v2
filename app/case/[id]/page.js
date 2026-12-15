@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
 const n2 = (i) => String(i + 1).padStart(2, "0");
 
 // Heading (+ text, + button) on the left, numbered rows on the right
-function Split({ title, text, cta, items }) {
+function Split({ title, text, cta, items, after }) {
   return (
     <section className="sec rule">
       <div className="split">
@@ -37,14 +37,17 @@ function Split({ title, text, cta, items }) {
             </div>
           )}
         </div>
-        <ol className="nl" {...R}>
-          {items.map((it, i) => (
-            <li key={i}>
-              <span className="nb">{n2(i)}</span>
-              {it}
-            </li>
-          ))}
-        </ol>
+        <div className="right">
+          <ol className="nl" {...R}>
+            {items.map((it, i) => (
+              <li key={i}>
+                <span className="nb">{n2(i)}</span>
+                {it}
+              </li>
+            ))}
+          </ol>
+          {after}
+        </div>
       </div>
     </section>
   );
@@ -118,12 +121,22 @@ export default async function CasePage({ params }) {
         <Split
           title="Design approach"
           text={c.approach}
-          items={c.stats.map((s) => (
-            <div key={s.label} className="stat">
-              <b>{s.value}</b>
-              <p>{s.label}</p>
+          items={c.principles.map((d) => (
+            <div key={d.title}>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
             </div>
           ))}
+          after={
+            <div className="stats" {...R}>
+              {c.stats.map((s) => (
+                <div key={s.label} className="stat">
+                  <b>{s.value}</b>
+                  <p>{s.label}</p>
+                </div>
+              ))}
+            </div>
+          }
         />
 
         <Statement text={c.statement2} />

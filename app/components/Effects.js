@@ -36,18 +36,43 @@ function startReveal() {
     els.forEach((e) => e.classList.add("shw"));
     return null;
   }
+  // as the reference: reveal once half of the block is in view
+  // (a block taller than twice the screen reveals once it fills half the screen)
+  const steps = Array.from({ length: 21 }, (_, i) => i / 40);
   const io = new IntersectionObserver(
     (es) =>
       es.forEach((en) => {
-        if (en.isIntersecting) {
+        const need = Math.min(0.5, (window.innerHeight * 0.5) / Math.max(1, en.boundingClientRect.height));
+        // (or once it has been scrolled past, so a fast fling never leaves a block hidden)
+        const passed = !en.isIntersecting && en.boundingClientRect.bottom < 0;
+        if (passed || (en.isIntersecting && en.intersectionRatio >= need - 0.001)) {
           en.target.classList.add("shw");
           io.unobserve(en.target);
         }
       }),
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { threshold: steps }
   );
   els.forEach((e) => io.observe(e));
-  return () => io.disconnect();
+  // a block the observer never saw on screen (very fast scroll) still reveals once it is above the screen
+  let tk = 0;
+  const sweep = () => {
+    tk = 0;
+    els.forEach((e) => {
+      if (!e.classList.contains("shw") && e.getBoundingClientRect().bottom < 0) {
+        e.classList.add("shw");
+        io.unobserve(e);
+      }
+    });
+  };
+  const onScroll = () => {
+    if (!tk) tk = requestAnimationFrame(sweep);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    io.disconnect();
+    window.removeEventListener("scroll", onScroll);
+    cancelAnimationFrame(tk);
+  };
 }
 
 function startCursor() {

@@ -63,7 +63,8 @@ h1,h2,h3,h4,p{margin:0}
 .btn.fill:hover i span,.btn.fill:focus-visible i span{transform:none}
 
 /* appear */
-.js [data-r]{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+/* reference appear effect: from y 40 / opacity 0, tween 1s ease [.12,.23,.17,.99] after .2s, once, at 50% in view */
+.js [data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.12,.23,.17,.99) .2s,transform 1s cubic-bezier(.12,.23,.17,.99) .2s}
 .js [data-r].shw{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none}}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px}
@@ -197,6 +198,9 @@ h1,h2,h3,h4,p{margin:0}
 /* ---------- Case study page (/case/[id]) ---------- */
 .chero{padding-top:60px;perspective:1200px;position:relative;z-index:0;will-change:transform}
 .chero-in{background:#15161b;will-change:transform;transform-origin:50% 50%}
+/* reference hero image appear: opacity .001 to 1, 2s tween [.44,0,.56,1] on load */
+.chero-in img{animation:hin 2s cubic-bezier(.44,0,.56,1) both}
+@keyframes hin{from{opacity:.001}to{opacity:1}}
 .cbody{position:relative;z-index:1;background:var(--bg)}
 .chero img,.cwide img{width:100%;height:auto}
 .ctitle{padding:clamp(56px,6.25vw,80px) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line)}

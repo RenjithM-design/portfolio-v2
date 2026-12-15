@@ -17,7 +17,7 @@ export const profile = {
   email: "renjith95m@gmail.com",
   phone: "+91 90481 59678",
   phoneHref: "tel:+919048159678",
-  resume: "/Renjith-M-Resume.pdf",
+  resume: "https://drive.google.com/file/d/13-ZjJl71mdKkoWTp0Zy_f40jBAXieoV3/view?usp=sharing",
   copyright: "© 2026 Renjith M",
 };
 
@@ -61,7 +61,7 @@ export const ticker = [
 export const experienceSection = {
   title: ["Professional", "experience"],
   text: "7+ years at VictorFlow and Cyberspace Builder. I've shipped 20+ Webflow and Framer templates and 5+ client websites for brands like Grounded AI, RapidFort and Chillibreeze, and I work closely with developers so every build matches the design.",
-  cta: { label: "Download CV", href: "/Renjith-M-Resume.pdf", external: true },
+  cta: { label: "Download CV", href: "https://drive.google.com/file/d/13-ZjJl71mdKkoWTp0Zy_f40jBAXieoV3/view?usp=sharing", external: true },
 };
 
 // `summary` is kept for reference; the design shows company, dates and role only.

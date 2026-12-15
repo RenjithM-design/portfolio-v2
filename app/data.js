@@ -120,21 +120,23 @@ export const skillsSection = {
   text: "Strong in Figma design systems, responsive web and visual design, from user flows and wireframes to prototypes and design QA.",
 };
 
+// Skills and tools as listed on the resume
 export const skills = [
-  { group: "UI/UX Design", items: ["UI/UX Design", "Web Design", "SaaS Design", "Mobile App UI", "Responsive Design", "Landing Pages"] },
-  { group: "Research & UX", items: ["User Flows", "Wireframing", "Prototyping", "UX Research", "Usability Testing"] },
-  { group: "Systems & Handoff", items: ["Design Systems", "Dashboard Design", "Interaction Design", "Design QA", "Developer Handoff"] },
-  { group: "Brand & Visual", items: ["Brand & Graphic Design", "Illustration", "Motion Design"] },
+  { group: "Web & UI", items: ["UI/UX Design", "UI Design", "Web Design", "SaaS Design", "Mobile App UI", "Responsive Design", "Landing Pages"] },
+  { group: "UX", items: ["User Flows", "Wireframing", "Prototyping", "Interaction Design", "Dashboard Design", "UX Research", "Usability Testing"] },
+  { group: "Visual & Brand", items: ["Brand & Graphic Design", "Social Media Design", "Illustration", "Motion Design", "Print Design"] },
+  { group: "Design Systems", items: ["Component Libraries", "Variants", "Auto Layout", "Style Guides", "Typography"] },
+  { group: "Collaboration", items: ["Design QA", "Design Reviews", "Developer Handoff", "Cross-Team Collaboration"] },
 ];
 
 export const tools = [
   { name: "Figma", logo: "/img/logos/figma.png" },
+  { name: "Framer", logo: "/img/logos/framer.png" },
   { name: "Photoshop", logo: "/img/logos/photoshop.png" },
   { name: "Illustrator", logo: "/img/logos/illustrator.png" },
-  { name: "Adobe XD", logo: "/img/logos/xd.svg" },
-  { name: "Framer", logo: "/img/logos/framer.png" },
   { name: "ChatGPT", logo: "/img/logos/chatgpt.png" },
   { name: "Claude", logo: "/img/logos/claude.png" },
+  { name: "Gemini", logo: "/img/logos/gemini.svg" },
   { name: "Lovable", logo: "/img/logos/lovable.png" },
 ];
 

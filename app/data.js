@@ -10,8 +10,9 @@ export const profile = {
   name: "Renjith M",
   role: "UI/UX & Graphic Designer",
   avatar: "/img/renjith-avatar-2.webp",
-  location: "Based in Palakkad, Kerala",
-  reach: "Working worldwide",
+  // intro line under the hero, from the resume: current role, and first design role (Aug 2018)
+  location: "Senior UI/UX Designer at VictorFlow",
+  reach: "Designing since 2018",
   intro:
     "From client brief to developer-ready handoff, I design Webflow and Framer templates, client websites and mobile app screens that look polished and feel easy to use.",
   email: "renjith95m@gmail.com",
